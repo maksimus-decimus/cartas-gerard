@@ -1,0 +1,116 @@
+/* Contenidor base (Mobile-First) */
+.product-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 100%;
+  margin: 0;
+  border: 1px solid #ddd;
+  border-radius: 0;
+  background-color: white;
+}
+
+/* Modificador BEM per a producte esgotat */
+.product-card--sold-out {
+  filter: grayscale(100%);
+}
+
+/* Estructura interna */
+.product-info {
+  padding: 15px;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 15px;
+}
+
+/* Imatge */
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Botó base */
+.add-to-cart-btn {
+  align-self: end;
+  padding: 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Estil del botó quan el component estigui esgotat */
+.product-card--sold-out .add-to-cart-btn,
+.add-to-cart-btn[disabled] {
+  background-color: #bbb;
+  color: #eee;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Preus (Flex) */
+.product-price-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Element separador invisible per empènyer l'etiqueta a la dreta */
+.price-spacer {
+  flex-grow: 1;
+}
+
+/* Etiqueta de descompte */
+.discount-label {
+  background-color: #cc0000;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 3px;
+  font-size: 0.9em;
+  font-weight: bold;
+}
+
+/* Estils dels preus */
+.current-price {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #cc0000;
+}
+
+.old-price {
+  font-size: 1em;
+  color: #666;
+  text-decoration: line-through;
+}
+
+/* Textos */
+.product-title {
+  font-size: 1.5em;
+  margin-top: 0;
+}
+
+.product-description {
+  color: #444;
+}
+
+/* Media Query per a pantalles grans (Desktop) */
+@media (min-width: 601px) {
+  .product-card {
+    grid-template-columns: 250px 1fr;
+    max-width: 750px;
+    margin: 40px auto;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .product-info {
+    padding: 20px;
+  }
+
+  .product-price-section {
+    justify-content: flex-start;
+  }
+}
